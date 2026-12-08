@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Rahidul Islam | Cybersecurity A.A.S. Degree Progress</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-alt: #161f33;
+      --border: #243049;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .badge-top {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 0.25rem;
+    }
+
+    .links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Metrics Grid */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .metric-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .metric-pct {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .metric-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0.25rem 0;
+    }
+
+    .metric-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #1f2937;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Filter Tabs */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: #ffffff;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      color: #ffffff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Table Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .course-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill-done {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .pill-ip {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .pill-needed {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .mini-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 120px;
+    }
+
+    .mini-track {
+      flex: 1;
+      height: 6px;
+      background: #1f2937;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-fill-done {
+      width: 100%;
+      height: 100%;
+      background: var(--green);
+    }
+
+    .mini-fill-ip {
+      width: 50%;
+      height: 100%;
+      background: var(--amber);
+    }
+
+    .mini-fill-needed {
+      width: 0%;
+      height: 100%;
+    }
+
+    .mini-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      width: 34px;
+      text-align: right;
+    }
+
+    /* Two-column bottom cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .info-box h3 {
+      font-size: 1.08rem;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .req-item {
+      margin-bottom: 1rem;
+    }
+
+    .req-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .req-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .req-top span {
+      color: var(--text);
+    }
+
+    .req-top strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 2.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div>
+        <span class="badge-top">Cybersecurity &amp; Network Infrastructure</span>
+        <h1>Md Rahidul Islam</h1>
+        <p class="subtitle">A.A.S. in Cybersecurity &bull; LaGuardia Community College (Catalog 2026&ndash;2027)</p>
+      </div>
+      <div class="links">
+        <a class="btn" href="https://github.com/rhdxprm" target="_blank" rel="noopener">GitHub (@rhdxprm)</a>
+        <a class="btn" href="#coursework">Coursework Progress</a>
+        <a class="btn" href="#milestones">Degree Milestones</a>
+      </div>
+    </header>
+
+    <!-- Degree Progress Summary -->
+    <section class="metrics" aria-label="Degree Progress Metrics">
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Overall Credits</span>
+          <span class="metric-pct">80%</span>
+        </div>
+        <div class="metric-value">48 / 60</div>
+        <div class="metric-sub">23 Completed + 25 In Progress (12 Left)</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 80%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Requirements</span>
+          <span class="metric-pct">77%</span>
+        </div>
+        <div class="metric-value">77% Done</div>
+        <div class="metric-sub">Audit Snapshot: Dec 7, 2026</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 77%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">Cybersecurity Major</span>
+          <span class="metric-pct">77%</span>
+        </div>
+        <div class="metric-value">30 / 39</div>
+        <div class="metric-sub">3 Core Courses Remaining (9 Credits)</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 76.9%;"></div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-header">
+          <span class="metric-label">General Education</span>
+          <span class="metric-pct">86%</span>
+        </div>
+        <div class="metric-value">18 / 21</div>
+        <div class="metric-sub">1 Flexible Core Elective Left (3 Credits)</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 85.7%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coursework Progress Table -->
+    <section id="coursework">
+      <div class="section-header">
+        <h2>Coursework &amp; Completion Progress</h2>
+        <div class="filters" role="group" aria-label="Filter courses">
+          <button class="filter-btn active" data-filter="all">All Courses (22)</button>
+          <button class="filter-btn" data-filter="complete">Completed (8)</button>
+          <button class="filter-btn" data-filter="ip">In Progress (8)</button>
+          <button class="filter-btn" data-filter="needed">Remaining (6)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-wrap">
+          <table id="courseTable">
+            <thead>
+              <tr>
+                <th>Course</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Credits</th>
+                <th>Term</th>
+                <th>Status</th>
+                <th>Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Completed Courses -->
+              <tr data-status="complete">
+                <td class="course-code">CSF 101</td>
+                <td>First Year Seminar for Computer Science</td>
+                <td>Program Core</td>
+                <td>2</td>
+                <td>Fall 2024</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">CSE 120</td>
+                <td>Reading the Biography (U.S. Experience in Its Diversity)</td>
+                <td>Flexible Core</td>
+                <td>3</td>
+                <td>Fall 2024</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">ENG 101</td>
+                <td>Composition I (English Composition 1)</td>
+                <td>Required Core</td>
+                <td>3</td>
+                <td>Fall 2025</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">MAT 117</td>
+                <td>Algebra and Trigonometry</td>
+                <td>Required Core</td>
+                <td>3</td>
+                <td>Fall 2025</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">ENG 102</td>
+                <td>Writing Through Literature (English Composition 2)</td>
+                <td>Required Core</td>
+                <td>3</td>
+                <td>Spring 2026</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">CSE 110</td>
+                <td>Literacy and Propaganda (Individual and Society)</td>
+                <td>Flexible Core</td>
+                <td>3</td>
+                <td>Spring 2026</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">MAC 108</td>
+                <td>Introduction to Programming with Python</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Spring 2026</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="complete">
+                <td class="course-code">MAC 232</td>
+                <td>UNIX Network Operating Systems</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Spring 2026</td>
+                <td><span class="pill pill-done">Completed</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-done"></div></div>
+                    <span class="mini-text">100%</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- In-Progress Courses -->
+              <tr data-status="ip">
+                <td class="course-code">BTM 101</td>
+                <td>Introduction to Business</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Fall 2026</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">MAC 227</td>
+                <td>Introduction to Cryptography &amp; Applications</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Fall 2026</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">MAC 233</td>
+                <td>Windows Network Operating System</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Fall 2026</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">MAC 237</td>
+                <td>Computer Security</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Fall 2026</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">MAC 250</td>
+                <td>Database Management Systems</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Fall 2026</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">MAC 247</td>
+                <td>Advanced Systems Security</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Spring 2027</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">MAC 254</td>
+                <td>Advanced Windows &amp; UNIX System Administration</td>
+                <td>Program Core</td>
+                <td>4</td>
+                <td>Spring 2027</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ip">
+                <td class="course-code">SCP 105</td>
+                <td>Life in the Universe (Life &amp; Physical Sciences)</td>
+                <td>Required Core</td>
+                <td>3</td>
+                <td>Spring 2027</td>
+                <td><span class="pill pill-ip">In Progress</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-ip"></div></div>
+                    <span class="mini-text">50%</span>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Remaining Courses -->
+              <tr data-status="needed">
+                <td class="course-code">MAC 245</td>
+                <td>Data Communication &amp; Network Security</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Upcoming</td>
+                <td><span class="pill pill-needed">Remaining</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-needed"></div></div>
+                    <span class="mini-text">0%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="needed">
+                <td class="course-code">MAC 246</td>
+                <td>Advanced Network Security</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Upcoming</td>
+                <td><span class="pill pill-needed">Remaining</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-needed"></div></div>
+                    <span class="mini-text">0%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="needed">
+                <td class="course-code">MAC 257</td>
+                <td>Digital Forensics</td>
+                <td>Program Core</td>
+                <td>3</td>
+                <td>Upcoming</td>
+                <td><span class="pill pill-needed">Remaining</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-needed"></div></div>
+                    <span class="mini-text">0%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="needed">
+                <td class="course-code">FLEX-WC</td>
+                <td>World Cultures and Global Issues (or Urban Study)</td>
+                <td>Flexible Core</td>
+                <td>3</td>
+                <td>Upcoming</td>
+                <td><span class="pill pill-needed">Remaining</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-needed"></div></div>
+                    <span class="mini-text">0%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="needed">
+                <td class="course-code">FLEX-CE</td>
+                <td>Creative Expression Elective</td>
+                <td>Flexible Core</td>
+                <td>3</td>
+                <td>Upcoming</td>
+                <td><span class="pill pill-needed">Remaining</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-needed"></div></div>
+                    <span class="mini-text">0%</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="needed">
+                <td class="course-code">FLEX-SW</td>
+                <td>Scientific World Elective</td>
+                <td>Flexible Core</td>
+                <td>3</td>
+                <td>Upcoming</td>
+                <td><span class="pill pill-needed">Remaining</span></td>
+                <td>
+                  <div class="mini-progress">
+                    <div class="mini-track"><div class="mini-fill-needed"></div></div>
+                    <span class="mini-text">0%</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Category Progress Bars & Technical Focus -->
+    <section id="milestones" class="grid-2">
+      <div class="info-box">
+        <h3>Requirement Block Progress</h3>
+
+        <div class="req-item">
+          <div class="req-top">
+            <span>Developmental Skills</span>
+            <strong>100% Complete</strong>
+          </div>
+          <div class="progress-bar" style="margin-top: 0;">
+            <div class="progress-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <div class="req-item">
+          <div class="req-top">
+            <span>Liberal Arts Credits (18 / 20)</span>
+            <strong>90%</strong>
+          </div>
+          <div class="progress-bar" style="margin-top: 0;">
+            <div class="progress-fill" style="width: 90%;"></div>
+          </div>
+        </div>
+
+        <div class="req-item">
+          <div class="req-top">
+            <span>Pathways General Education (18 / 21)</span>
+            <strong>86%</strong>
+          </div>
+          <div class="progress-bar" style="margin-top: 0;">
+            <div class="progress-fill" style="width: 85.7%;"></div>
+          </div>
+        </div>
+
+        <div class="req-item">
+          <div class="req-top">
+            <span>Total Degree Credits (48 / 60)</span>
+            <strong>80%</strong>
+          </div>
+          <div class="progress-bar" style="margin-top: 0;">
+            <div class="progress-fill" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="req-item">
+          <div class="req-top">
+            <span>Cybersecurity Major Core (30 / 39)</span>
+            <strong>77%</strong>
+          </div>
+          <div class="progress-bar" style="margin-top: 0;">
+            <div class="progress-fill" style="width: 76.9%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box">
+        <h3>Core Technical Focus Areas</h3>
+        <div class="tag-group">
+          <span class="skill-tag">UNIX / Linux Administration</span>
+          <span class="skill-tag">Windows Server NOS</span>
+          <span class="skill-tag">Python Programming</span>
+          <span class="skill-tag">Applied Cryptography (OpenSSL / AES-GCM)</span>
+          <span class="skill-tag">Database Design &amp; SQL</span>
+          <span class="skill-tag">Network &amp; Systems Security</span>
+          <span class="skill-tag">Digital Forensics</span>
+          <span class="skill-tag">Packet Analysis &amp; CTFs</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Degree Progress Tracker &bull; LaGuardia Community College Cybersecurity A.A.S.</p>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('#courseTable tbody tr');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        rows.forEach((row) => {
+          if (filter === 'all' || row.getAttribute('data-status') === filter) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
